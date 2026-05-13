@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>中美功能测试用例生成技术路线对比报告（2026-05-13）</title>
+<style>body{font-family:Arial,Helvetica,sans-serif;line-height:1.6;max-width:1100px;margin:20px auto;padding:0 16px}table{border-collapse:collapse;width:100%}th,td{border:1px solid #ccc;padding:8px;vertical-align:top}code{background:#f5f5f5;padding:2px 4px}.box{background:#f8fbff;border-left:4px solid #2b6cb0;padding:10px}.warn{background:#fff8e1;border-left:4px solid #b7791f;padding:10px}svg{max-width:100%;height:auto;border:1px solid #ddd;background:#fff}</style></head>
+<body>
+<h1>中美互联网/科技公司“生成功能测试用例”技术路线对比报告</h1>
+<p><b>生成日期：</b>2026-05-13（UTC）</p>
+<div class="warn"><b>真实性核验原则：</b>优先使用一手官方来源（阿里云官方技术文章、AWS官方博客/文档、Meta/Uber论文或官方博客）。对“快手60%+、120万+”等二手转载数据仅作“弱证据”标注，不作为主结论依据。</div>
+
+<h2>0. 核验结论（先回答“你给的总结是否真实”）</h2>
+<ul>
+<li><b>总体方向基本成立：</b>中国（以天猫公开案例）明显偏“PRD标准化 + 业务知识RAG + 人机协同审核”；北美（以Amazon SAARAM）偏“多Agent分工 + 结构化输出 + 工程系统接入”。证据：阿里文与AWS SAARAM文。</li>
+<li><b>可直接确认的数据：</b>阿里文中出现“C端采纳率85%+、B端<40%、中小需求2h降到0.5h”；AWS SAARAM文中出现“1周降到数小时、1.0 FTE降到0.2 FTE、边界场景+40%、格式遵循100%”。</li>
+<li><b>需谨慎项：</b>“快手60%+、120万+”目前主要来自转载（搜狐），未检索到快手官方技术原文，建议在正式管理汇报中降权处理。</li>
+</ul>
+
+<h2>1. 关键文献与可跳转链接</h2>
+<ol>
+<li>阿里：<a href="https://developer.aliyun.com/article/1686020" target="_blank">天猫AI测试用例生成实施策略详解（Prompt/RAG/Agent）</a></li>
+<li>阿里：<a href="https://developer.aliyun.com/article/1685362" target="_blank">天猫基于大模型实现全流程自动化测试方案</a></li>
+<li>AWS：<a href="https://aws.amazon.com/blogs/machine-learning/how-the-amazon-amet-payments-team-accelerates-test-case-generation-with-strands-agents/" target="_blank">SAARAM多Agent测试用例生成（Bedrock/Strands/Pydantic）</a></li>
+<li>AWS：<a href="https://aws.amazon.com/about-aws/whats-new/2024/12/amazon-q-developer-automatic-unit-test-generation" target="_blank">Amazon Q Developer自动单测生成GA</a></li>
+<li>AWS文档：<a href="https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/test-generation.html" target="_blank">Amazon Q Developer测试生成文档</a></li>
+<li>Meta论文：<a href="https://arxiv.org/abs/2601.22832" target="_blank">Just-in-Time Catching Test Generation at Meta</a></li>
+<li>Meta官方工程文：<a href="https://engineering.fb.com/2026/02/11/developer-tools/the-death-of-traditional-testing-agentic-development-jit-testing-revival/" target="_blank">JiTTests工程实践</a></li>
+<li>Uber论文：<a href="https://arxiv.org/abs/2602.06223" target="_blank">Scaling Mobile Chaos Testing with AI-Driven Test Execution</a></li>
+<li>Uber博客：<a href="https://www.uber.com/en-DE/blog/generative-ai-for-high-quality-mobile-testing/" target="_blank">DragonCrawl移动测试</a></li>
+<li>（弱证据）快手转载：<a href="https://www.sohu.com/a/1007730153_355140" target="_blank">生成率从8%到60%（转载）</a></li>
+</ol>
+
+<h2>2. 技术路线总对比（结论版）</h2>
+<table><tr><th>维度</th><th>中国路线（天猫代表）</th><th>北美路线（Amazon/Meta/Uber代表）</th></tr>
+<tr><td>目标</td><td>提升QA写用例效率与可用性</td><td>构建可执行、可验证、可扩展的测试信号系统</td></tr>
+<tr><td>输入</td><td>PRD/需求文档为主，强调模板化</td><td>BRD+UX+UI+代码+历史资产多源融合</td></tr>
+<tr><td>核心技术</td><td>RAG、Prompt路由、平台接入、人审兜底</td><td>多Agent编排、结构化Schema校验、自动执行与反馈闭环</td></tr>
+<tr><td>输出</td><td>可审核的测试用例资产</td><td>结构化套件/动态测试/缺陷信号</td></tr>
+<tr><td>指标</td><td>采纳率、生成率、节省编写时间</td><td>覆盖深度、边界场景、FTE节省、可靠性与误报控制</td></tr></table>
+
+<h2>3. 技术图与架构图</h2>
+<h3>3.1 中国路径（天猫）</h3>
+<svg viewBox="0 0 980 190"><text x="10" y="20">PRD/技术方案</text><rect x="5" y="30" width="150" height="45" fill="#e6f2ff"/><text x="180" y="58">→</text><rect x="205" y="30" width="150" height="45" fill="#e6f2ff"/><text x="220" y="58">PRD标准化</text><text x="380" y="58">→</text><rect x="405" y="30" width="170" height="45" fill="#e6f2ff"/><text x="425" y="58">RAG召回业务知识</text><text x="590" y="58">→</text><rect x="615" y="30" width="170" height="45" fill="#e6f2ff"/><text x="635" y="58">LLM生成功能用例</text><text x="800" y="58">→</text><rect x="825" y="30" width="145" height="45" fill="#e6f2ff"/><text x="840" y="58">QA审核入库</text><text x="20" y="120">增强点：知识库构建Agent / PRD补全 / 知识检查 / Test Copilot对话修订</text></svg>
+
+<h3>3.2 Amazon SAARAM路径</h3>
+<svg viewBox="0 0 1100 260"><rect x="10" y="20" width="220" height="55" fill="#edf7ed"/><text x="20" y="50">多源输入：BRD/UX/UI/历史资料</text><text x="245" y="52">→</text><rect x="270" y="20" width="190" height="55" fill="#edf7ed"/><text x="285" y="50">Customer Segment Agent</text><text x="465" y="52">→</text><rect x="490" y="20" width="180" height="55" fill="#edf7ed"/><text x="505" y="50">User Journey Agent</text><text x="675" y="52">→</text><rect x="700" y="20" width="170" height="55" fill="#edf7ed"/><text x="715" y="50">State/Data Flow Agent</text><text x="875" y="52">→</text><rect x="900" y="20" width="180" height="55" fill="#edf7ed"/><text x="915" y="50">Test Generator Agent</text><rect x="350" y="120" width="380" height="55" fill="#fff3cd"/><text x="365" y="150">Pydantic Schema校验 + ETL去重 + Suite Organizer</text><text x="500" y="100">↓</text><rect x="760" y="120" width="320" height="55" fill="#fff3cd"/><text x="770" y="150">结构化测试套件输出（可接测试管理系统）</text></svg>
+
+<h3>3.3 全球扩展趋势（Meta/Uber）</h3>
+<svg viewBox="0 0 1000 180"><rect x="10" y="35" width="170" height="50" fill="#f3e8ff"/><text x="20" y="65">代码变更/服务故障注入</text><text x="190" y="65">→</text><rect x="215" y="35" width="160" height="50" fill="#f3e8ff"/><text x="240" y="65">动态生成测试</text><text x="385" y="65">→</text><rect x="410" y="35" width="160" height="50" fill="#f3e8ff"/><text x="430" y="65">自动执行与筛噪</text><text x="580" y="65">→</text><rect x="605" y="35" width="180" height="50" fill="#f3e8ff"/><text x="630" y="65">高价值信号告警</text><text x="795" y="65">→</text><rect x="820" y="35" width="170" height="50" fill="#f3e8ff"/><text x="845" y="65">工程闭环优化</text></svg>
+
+<h2>4. 成本与提效（公开数字）</h2>
+<ul>
+<li>天猫：中小需求用例编写时间从约2小时降到0.5小时；C端采纳率可达85%+，B端复杂域低于40%（提示域复杂度影响显著）。</li>
+<li>SAARAM：用例生成从约1周降到数小时；QA投入从1.0 FTE降到0.2 FTE；边界场景+40%。</li>
+<li>Uber（移动混沌测试）：自2024Q1执行18万+测试、覆盖47条关键流程，替代约3.9万小时人工测试。</li>
+</ul>
+
+<h2>5. 如何提升（给中国团队的“下一阶段发力方向”）</h2>
+<ol>
+<li><b>从文本用例转向结构化Schema：</b>统一Case JSON Schema，先解决“可落库、可校验、可执行”。</li>
+<li><b>从RAG增强转向流程建模：</b>把“用户旅程、状态转移、数据流”显式建模，减少仅靠Prompt推理。</li>
+<li><b>从人审为主转向风险优先：</b>AI先对风险分级，人只审高风险用例/高影响路径。</li>
+<li><b>从离线生成转向持续反馈：</b>接入执行结果、缺陷回流、误报标签，建立用例自进化。</li>
+<li><b>从单点工具转向平台治理：</b>纳入可观测性（延迟/失败率/幻觉率/采纳率）与成本核算。</li>
+</ol>
+
+</body></html>
